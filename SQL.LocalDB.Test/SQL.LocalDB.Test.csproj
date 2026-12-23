@@ -7,12 +7,12 @@
     <Copyright>Copyright Alden Alexander 2015</Copyright>
     <Description>Utility library to simplify unit tests that must use a database by using MS SQL LocalDB to simulate the real database.</Description>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Version>2.1.0</Version>
+    <Version>2.2.0</Version>
+    <AssemblyVersion>2.2.0.0</AssemblyVersion>
+    <FileVersion>2.2.0.0</FileVersion>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageProjectUrl>https://github.com/aalex675/SQL-LocalDB-Test</PackageProjectUrl>
     <PackageTags>MSSQL SQL LocalDB Test Testing</PackageTags>
-    <AssemblyVersion>2.2.0.0</AssemblyVersion>
-    <FileVersion>2.2.0.0</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>
