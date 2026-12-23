@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Transactions;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using SQL.LocalDB.Test;
+﻿using SQL.LocalDB.Test;
+using Tests.Utilities;
 
-namespace Tests
+namespace Tests.Fixtures
 {
     [TestClass]
+    [DoNotParallelize]
     public class Shared_Database
     {
         private static TempLocalDb database;
@@ -16,7 +12,7 @@ namespace Tests
         [ClassInitialize]
         public static void Initialize(TestContext context)
         {
-            database = new TempLocalDb("Test");
+            database = new TempLocalDb(DatabaseName.DatabaseNamePrefix + "Shared");
 
             // Create schema for tests
             // If you want to run tests against your database, you should execute your migrations or creation script here
@@ -43,15 +39,9 @@ namespace Tests
 
             DatabaseService db = new DatabaseService(database.ConnectionString);
 
-            // With a shared database, you can use transaction scopes and not commit the changes so that unit tests don't interfere with each other.
-            using (TransactionScope trans = new TransactionScope())
-            {
-                db.Insert(firstName, lastName);
+            db.Insert(firstName, lastName);
 
-                Assert.IsNotNull(db.FirstOrDefault(firstName, lastName));
-            }
-
-            Assert.IsNull(db.FirstOrDefault(firstName, lastName));
+            Assert.IsNotNull(db.FirstOrDefault(firstName, lastName));
         }
 
         [TestMethod]
@@ -62,18 +52,14 @@ namespace Tests
 
             DatabaseService db = new DatabaseService(database.ConnectionString);
 
-            // With a shared database, you can use transaction scopes and not commit the changes so that unit tests don't interfere with each other.
-            using (TransactionScope trans = new TransactionScope())
-            {
-                db.Insert(firstName, lastName);
+            db.Insert(firstName, lastName);
 
-                var person = db.FirstOrDefault(firstName, lastName);
-                Assert.IsNotNull(person);
+            var person = db.FirstOrDefault(firstName, lastName);
+            Assert.IsNotNull(person);
 
-                db.Delete(person.PersonID);
+            db.Delete(person.PersonID);
 
-                Assert.IsNull(db.FirstOrDefault(firstName, lastName));
-            }
+            Assert.IsNull(db.FirstOrDefault(firstName, lastName));
         }
     }
 }

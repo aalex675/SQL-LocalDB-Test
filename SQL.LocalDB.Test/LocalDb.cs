@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Data.SqlClient;
 using System.Diagnostics;
 
 namespace SQL.LocalDB.Test
@@ -14,7 +13,7 @@ namespace SQL.LocalDB.Test
         /// </summary>
         private string databaseName;
         private string dataSource;
-        
+
         /// <summary>
         /// Initializes a new instance of the <see cref="LocalDb"/> class.
         /// </summary>

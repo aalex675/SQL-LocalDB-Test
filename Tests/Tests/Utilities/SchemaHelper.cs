@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using SQL.LocalDB.Test;
+﻿using SQL.LocalDB.Test;
 
-namespace Tests
+namespace Tests.Utilities
 {
     public static class SchemaHelper
     {

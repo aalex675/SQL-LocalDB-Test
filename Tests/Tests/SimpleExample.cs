@@ -1,6 +1,5 @@
-﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using SQL.LocalDB.Test;
+﻿using SQL.LocalDB.Test;
+using Tests.Utilities;
 
 namespace Tests
 {
@@ -11,7 +10,7 @@ namespace Tests
         public void LocalDbForSingleTest()
         {
             // The database will be recreated here if it already exists
-            using (TempLocalDb db = new TempLocalDb("Test"))
+            using (TempLocalDb db = new TempLocalDb(DatabaseName.DatabaseNamePrefix + "Simple"))
             {
                 // Create the schema in the database (This tool will work best if you are using some kind of database migration tool like FluentMigrator or DbUp)
                 SchemaHelper.MigrateToCurrentSchema(db);
