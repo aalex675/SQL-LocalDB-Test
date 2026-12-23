@@ -7,11 +7,14 @@
     <Copyright>Copyright Alden Alexander 2015</Copyright>
     <Description>Utility library to simplify unit tests that must use a database by using MS SQL LocalDB to simulate the real database.</Description>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Version>2.2.0</Version>
-    <AssemblyVersion>2.2.0.0</AssemblyVersion>
-    <FileVersion>2.2.0.0</FileVersion>
+    <Version>2.2.1</Version>
+    <AssemblyVersion>2.2.1.0</AssemblyVersion>
+    <FileVersion>2.2.1.0</FileVersion>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/aalex675/SQL-LocalDB-Test</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/aalex675/SQL-LocalDB-Test</RepositoryUrl>
     <PackageTags>MSSQL SQL LocalDB Test Testing</PackageTags>
   </PropertyGroup>
 
@@ -24,6 +27,10 @@
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard'">
     <Using Include="Microsoft.Data.SqlClient"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\"/>
   </ItemGroup>
 
 </Project>
